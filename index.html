@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>v-bind VueJS</title>
+  <style>
+    .green {
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- Interpolação com {{ }} -->
+    <h1>{{ titulo }}</h1>
+
+    <!-- v-bind em atributos HTML -->
+    <img 
+      v-bind:src="'https://br.vuejs.org/images/logo.png'" 
+      v-bind:alt="'Vuejs is awesome!'" 
+      v-bind:data-img-large="'https://br.vuejs.org/images/logo.png'"
+    />
+
+    <!-- v-bind para classe CSS -->
+    <p :class="classe">Texto com classe dinâmica</p>
+  </div>
+
+  <!-- VueJS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/vue@2.7.14/dist/vue.js"></script>
+
+  <script>
+    new Vue({
+      el: '#app',
+      data: {
+        titulo: 'Aprendendo Vue JS',
+        classe: 'green'
+      }
+    });
+  </script>
+</body>
+</html>
